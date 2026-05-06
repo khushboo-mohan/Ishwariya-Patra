@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishwariya Patra — Sacred Vessels for Conscious Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600&family=Didact+Gothic&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #1C140D;
+  --bark:      #3A2515;
+  --bark-mid:  #5C3A1E;
+  --turmeric:  #C07A24;
+  --turmeric-l:#D99A45;
+  --ghee:      #F0E6CE;
+  --parchment: #F8F3E8;
+  --lotus:     #E8D8B8;
+  --ash:       #9B8B76;
+  --leaf:      #3E5C35;
+  --leaf-l:    #5A7A50;
+  --white:     #FDFAF4;
+  --sand:      #C4A87A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Didact Gothic', sans-serif;
+  background: var(--parchment);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── GRAIN OVERLAY ─── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+}
+
+/* ─── HAMBURGER MENU ─── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+  z-index: 600;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: background 0.3s, transform 0.3s, opacity 0.3s;
+}
+nav.scrolled .hamburger span { background: var(--bark); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(28,20,13,0.97);
+  z-index: 400;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ghee);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mobile-nav a:hover { color: var(--turmeric); }
+.mobile-nav .mobile-enquire {
+  font-size: 1rem;
+  font-family: 'Didact Gothic', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid var(--turmeric);
+  padding: 0.8rem 2rem;
+  color: var(--turmeric) !important;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 4rem;
+  mix-blend-mode: normal;
+}
+nav.scrolled {
+  background: rgba(248,243,232,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(58,37,21,0.08);
+  transition: background 0.4s, border 0.4s;
+}
+.nav-logo {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3rem; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--white); text-decoration: none;
+  transition: color 0.4s;
+}
+nav.scrolled .nav-logo { color: var(--bark); }
+.nav-logo em { font-style: italic; color: var(--turmeric-l); font-weight: 600; }
+nav.scrolled .nav-logo em { color: var(--turmeric); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(253,250,244,0.85); text-decoration: none;
+  transition: color 0.2s;
+}
+nav.scrolled .nav-links a { color: var(--ash); }
+.nav-links a:hover, nav.scrolled .nav-links a:hover { color: var(--turmeric); }
+.nav-enquire {
+  border: 1px solid rgba(253,250,244,0.4) !important;
+  color: var(--white) !important;
+  padding: 0.45rem 1.2rem !important;
+  border-radius: 1px;
+  transition: background 0.2s, border-color 0.2s !important;
+}
+nav.scrolled .nav-enquire {
+  border-color: var(--bark) !important;
+  color: var(--bark) !important;
+}
+.nav-links a.nav-enquire:hover {
+  background: var(--turmeric) !important;
+  border-color: var(--turmeric) !important;
+  color: var(--white) !important;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(28,20,13,0.45) 0%, rgba(28,20,13,0.15) 40%, rgba(28,20,13,0.72) 100%),
+    url('https://images.unsplash.com/photo-1534533783939-127a70e7babe?w=1800&q=90&auto=format&fit=crop') center/cover no-repeat;
+}
+.hero-veil {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, rgba(192,122,36,0.12) 0%, transparent 65%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 5rem 6rem;
+  max-width: 720px;
+}
+.hero-shloka {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.78rem; letter-spacing: 0.14em;
+  color: var(--turmeric-l); opacity: 0.9;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-shloka::before {
+  content: '॥';
+  font-size: 1rem; color: var(--turmeric);
+}
+.hero-h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  font-weight: 600; line-height: 1.05;
+  color: var(--ghee);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.4rem;
+}
+.hero-h1 em { font-style: italic; color: var(--turmeric-l); font-weight: 600; }
+.hero-sub {
+  font-size: 0.92rem; line-height: 1.85; font-weight: 500;
+  color: rgba(240,230,206,0.85); max-width: 50ch;
+  margin-bottom: 3rem;
+  letter-spacing: 0.01em;
+}
+.hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+.btn-gold {
+  display: inline-block;
+  background: var(--turmeric); color: var(--white);
+  padding: 1rem 2.2rem; font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; border-radius: 1px;
+  transition: background 0.25s, transform 0.2s;
+}
+.btn-gold:hover { background: var(--turmeric-l); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--lotus); text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+}
+.btn-ghost::after { content: '↓'; transition: transform 0.2s; }
+.btn-ghost:hover { color: var(--ghee); gap: 0.9rem; }
+.btn-ghost:hover::after { transform: translateY(2px); }
+
+.hero-scroll-hint {
+  position: absolute; right: 5rem; bottom: 5rem; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  opacity: 0.5;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--sand));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(0.5); opacity: 1; }
+}
+.scroll-label {
+  font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--sand); writing-mode: vertical-rl;
+}
+
+/* ─── MANTRA BAR ─── */
+.mantra-bar {
+  background: var(--bark);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.mantra-ticker {
+  display: flex; width: max-content;
+  animation: ticker 30s linear infinite;
+}
+.mantra-ticker:hover { animation-play-state: paused; }
+.mantra-item {
+  white-space: nowrap;
+  padding: 1rem 3rem;
+  font-family: 'IM Fell English', serif;
+  font-size: 0.8rem; letter-spacing: 0.12em;
+  color: var(--sand);
+  display: flex; align-items: center; gap: 2rem;
+}
+.mantra-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--turmeric); flex-shrink: 0;
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── SACRED GEOMETRY DIVIDER ─── */
+.divider {
+  display: flex; justify-content: center; align-items: center;
+  padding: 1rem; gap: 1.5rem;
+}
+.divider-line { flex: 1; height: 1px; background: rgba(58,37,21,0.12); }
+.divider-symbol {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem; color: var(--turmeric);
+  opacity: 0.6;
+}
+
+/* ─── SECTION COMMONS ─── */
+.section-eyebrow {
+  font-size: 0.64rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--turmeric); margin-bottom: 0.8rem;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 1rem;
+}
+.section-eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--turmeric); }
+.section-heading {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 600; line-height: 1.12; color: var(--bark);
+}
+.section-heading em { font-style: italic; font-weight: 600; color: var(--bark-mid); }
+
+/* ─── PHILOSOPHY ─── */
+.philosophy {
+  padding: 7rem 5rem;
+  background: var(--parchment);
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 6rem; align-items: center;
+}
+.philosophy-left { position: sticky; top: 8rem; }
+.philosophy-body {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem; line-height: 1.7; font-weight: 400;
+  color: var(--bark-mid); margin-top: 1.5rem;
+}
+.philosophy-quote {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-left: 2px solid var(--turmeric);
+  background: rgba(192,122,36,0.04);
+}
+.philosophy-quote p {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.05rem; font-style: italic; line-height: 1.6;
+  color: var(--bark);
+}
+.philosophy-quote cite {
+  display: block; margin-top: 0.6rem;
+  font-family: 'Didact Gothic', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ash); font-style: normal; font-weight: 500;
+}
+.philosophy-right { display: flex; flex-direction: column; gap: 1.5px; }
+.philosophy-panels { display: flex; flex-direction: column; gap: 1.5px; }
+.panel {
+  position: relative; overflow: hidden;
+  height: 200px;
+}
+.panel img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.panel:hover img { transform: scale(1.04); }
+.panel-veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(28,20,13,0.55) 0%, transparent 55%);
+  display: flex; align-items: center;
+  padding: 2rem;
+}
+.panel-text {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.5rem; font-weight: 600; color: var(--ghee);
+  max-width: 18ch; line-height: 1.2;
+}
+.panel-text em { font-style: italic; color: var(--turmeric-l); }
+
+/* ─── SPACES / LIVING CONTEXTS ─── */
+.spaces {
+  padding: 7rem 5rem;
+  background: var(--bark);
+  position: relative;
+}
+.spaces::before {
+  content: 'ॐ';
+  position: absolute; right: 4rem; top: 4rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: 14rem; color: rgba(200,169,122,0.04);
+  line-height: 1; user-select: none; pointer-events: none;
+}
+.spaces-header { text-align: center; margin-bottom: 4rem; }
+.spaces-header .section-eyebrow { justify-content: center; }
+.spaces-header .section-eyebrow::before { display: none; }
+.spaces-header .section-heading { color: var(--ghee); }
+.spaces-header .section-heading em { color: var(--turmeric-l); }
+.spaces-subtext {
+  font-size: 0.9rem; line-height: 1.8; color: var(--sand); font-weight: 500;
+  max-width: 52ch; margin: 1rem auto 0;
+}
+
+.spaces-mosaic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-rows: 360px 260px;
+  gap: 2px;
+}
+.space-tile {
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.space-tile.tall { grid-row: span 2; }
+.space-tile img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: saturate(0.85);
+}
+.space-tile:hover img { transform: scale(1.06); filter: saturate(1); }
+.tile-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(26,16,8,0.88) 0%, rgba(26,16,8,0.1) 55%, transparent 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.8rem;
+  transition: background 0.5s;
+}
+.space-tile:hover .tile-overlay {
+  background: linear-gradient(0deg, rgba(26,16,8,0.94) 0%, rgba(26,16,8,0.25) 60%, transparent 100%);
+}
+.tile-label {
+  font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--turmeric-l); margin-bottom: 0.4rem; font-weight: 500;
+}
+.tile-name {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.6rem; font-weight: 600; color: var(--ghee); line-height: 1.1;
+}
+.tile-name.large { font-size: 2.2rem; }
+.tile-desc {
+  font-size: 0.83rem; line-height: 1.65; color: var(--lotus); font-weight: 500;
+  margin-top: 0.5rem; max-width: 32ch;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.space-tile:hover .tile-desc { opacity: 1; transform: translateY(0); }
+
+/* ─── VESSEL STORY ─── */
+.vessel-story {
+  padding: 7rem 5rem;
+  background: var(--white);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+}
+.vessel-image-stack { position: relative; }
+.vessel-img-main {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px;
+}
+.vessel-img-inset {
+  position: absolute;
+  width: 48%; aspect-ratio: 1;
+  object-fit: cover; border-radius: 2px;
+  bottom: -3rem; right: -3rem;
+  border: 6px solid var(--white);
+  box-shadow: 0 20px 60px rgba(28,20,13,0.18);
+}
+.vessel-right .section-eyebrow { margin-bottom: 1rem; }
+.vessel-body {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem; line-height: 1.75; font-weight: 400;
+  color: var(--bark-mid); margin-top: 1.4rem;
+}
+.vessel-pillars {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.8rem; margin-top: 2rem;
+}
+.pillar {
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(58,37,21,0.1);
+  border-radius: 2px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.pillar:hover { border-color: var(--turmeric); background: rgba(192,122,36,0.03); }
+.pillar-icon { font-size: 1.2rem; margin-bottom: 0.4rem; }
+.pillar-name {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem; font-weight: 600; color: var(--bark);
+  margin-bottom: 0.25rem;
+}
+.pillar-desc {
+  font-size: 0.78rem; line-height: 1.6; color: var(--ash); font-weight: 500;
+}
+
+/* ─── SCIENCE ─── */
+.science {
+  padding: 7rem 5rem;
+  background: var(--ghee);
+  position: relative; overflow: hidden;
+}
+.science-title-wrap {
+  text-align: center; margin-bottom: 4rem;
+}
+.science-subtitle {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem; font-weight: 400; color: var(--bark-mid);
+  max-width: 55ch; margin: 0.8rem auto 0; line-height: 1.7;
+}
+.science-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(58,37,21,0.1);
+}
+.s-card {
+  background: var(--ghee);
+  padding: 2rem 1.8rem;
+  transition: background 0.3s;
+  position: relative;
+}
+.s-card:hover { background: var(--white); }
+.s-card-num {
+  font-family: 'Crimson Pro', serif;
+  font-size: 3rem; font-weight: 700; color: rgba(58,37,21,0.06);
+  line-height: 1; margin-bottom: -0.5rem;
+}
+.s-card-icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+.s-card-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.15rem; font-weight: 600; color: var(--bark);
+  margin-bottom: 0.6rem; line-height: 1.2;
+}
+.s-card-text {
+  font-size: 0.84rem; line-height: 1.72; color: var(--bark-mid); font-weight: 500;
+}
+.s-card-source {
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ash); margin-top: 0.8rem; font-weight: 500;
+}
+.s-card-accent {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.s-card:hover .s-card-accent { transform: scaleX(1); }
+.accent-leaf { background: var(--leaf); }
+.accent-gold { background: var(--turmeric); }
+.accent-sand { background: var(--sand); }
+
+/* ─── EARTH IMPACT ─── */
+.impact {
+  padding: 7rem 5rem;
+  background: var(--parchment);
+}
+.impact-header { text-align: center; margin-bottom: 4rem; }
+.impact-cols {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+.impact-number {
+  font-family: 'Crimson Pro', serif;
+  font-size: 4rem; font-weight: 700; color: var(--turmeric);
+  line-height: 1; letter-spacing: -0.03em;
+}
+.impact-label {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ash); margin: 0.3rem 0 0.8rem; font-weight: 500;
+}
+.impact-rule { width: 2rem; height: 1px; background: var(--turmeric); margin-bottom: 0.8rem; }
+.impact-desc {
+  font-size: 0.88rem; line-height: 1.75; color: var(--bark-mid); font-weight: 500;
+}
+
+/* ─── TRADITION ─── */
+.tradition {
+  padding: 0;
+  background: var(--bark);
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 65vh;
+}
+.tradition-left {
+  padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.tradition-left .section-eyebrow { color: var(--turmeric-l); }
+.tradition-left .section-eyebrow::before { background: var(--turmeric-l); }
+.tradition-left .section-heading { color: var(--ghee); }
+.tradition-left .section-heading em { color: var(--turmeric-l); }
+.tradition-pull {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.5rem; font-style: italic; line-height: 1.4;
+  color: var(--lotus); margin: 1.5rem 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--turmeric);
+}
+.tradition-body {
+  font-size: 0.9rem; line-height: 1.85; color: var(--sand); font-weight: 500;
+}
+.tradition-right { position: relative; overflow: hidden; }
+.tradition-right img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: sepia(20%) saturate(0.85);
+  transition: transform 0.8s;
+}
+.tradition-right:hover img { transform: scale(1.03); }
+.tradition-caption {
+  position: absolute; bottom: 2rem; left: 2rem;
+  font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--lotus); opacity: 0.7; font-weight: 500;
+}
+
+/* ─── FOUNDER ─── */
+.founder {
+  padding: 7rem 5rem;
+  background: var(--white);
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 6rem; align-items: start;
+}
+.founder-portrait { position: relative; }
+.founder-portrait-img {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover;
+  border-radius: 2px; filter: sepia(10%);
+}
+.founder-portrait-frame {
+  position: absolute; inset: -1.2rem;
+  border: 1px solid rgba(192,122,36,0.25);
+  border-radius: 2px; z-index: -1;
+}
+.founder-portrait-tag {
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  background: var(--bark);
+  padding: 1rem 1.5rem;
+  border-top: 2px solid var(--turmeric);
+}
+.founder-portrait-tag h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--ghee);
+}
+.founder-portrait-tag p {
+  font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--sand); margin-top: 0.2rem; font-weight: 500;
+}
+.founder-content .section-eyebrow { margin-bottom: 1.2rem; }
+.founder-h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.4rem; font-weight: 700; color: var(--bark); line-height: 1.1;
+  margin-bottom: 1.8rem;
+}
+.founder-bio {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem; line-height: 1.8; font-weight: 400; color: var(--bark-mid);
+}
+.founder-bio + .founder-bio { margin-top: 1rem; }
+.founder-credentials {
+  display: flex; gap: 0.6rem; margin-top: 2rem; flex-wrap: wrap;
+}
+.cred {
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid rgba(58,37,21,0.18); color: var(--bark-mid);
+  padding: 0.4rem 0.9rem; border-radius: 1px; font-weight: 500;
+}
+
+/* ─── CTA ─── */
+.cta {
+  position: relative; overflow: hidden;
+  background: url('https://images.unsplash.com/photo-1600850056243-2826d4db4bd8?w=1600&q=90&auto=format&fit=crop') center/cover no-repeat;
+  padding: 8rem 5rem;
+  text-align: center;
+}
+.cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(28,20,13,0.80);
+}
+.cta::after {
+  content: '॥';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: 'Crimson Pro', serif;
+  font-size: 28rem; color: rgba(192,122,36,0.04);
+  line-height: 1; pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 2; }
+.cta-eyebrow {
+  font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--turmeric-l); margin-bottom: 1.2rem; font-weight: 500;
+  justify-content: center; display: flex; align-items: center; gap: 1rem;
+}
+.cta-eyebrow::before, .cta-eyebrow::after {
+  content: ''; display: block; width: 2rem; height: 1px; background: var(--turmeric);
+}
+.cta-h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 700; color: var(--ghee); line-height: 1.08;
+  margin-bottom: 1rem;
+}
+.cta-h2 em { font-style: italic; color: var(--turmeric-l); }
+.cta-sub {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem; font-weight: 400; color: rgba(240,230,206,0.80);
+  max-width: 50ch; margin: 0 auto 3rem; line-height: 1.7;
+}
+.cta-actions { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+.btn-outline-light {
+  display: inline-block;
+  border: 1px solid rgba(240,230,206,0.4); color: var(--ghee);
+  padding: 1rem 2.2rem; font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; border-radius: 1px;
+  transition: border-color 0.25s, background 0.25s;
+}
+.btn-outline-light:hover { border-color: var(--ghee); background: rgba(240,230,206,0.08); }
+
+/* ─── CONTACT ─── */
+.contact {
+  padding: 6rem 5rem;
+  background: var(--parchment);
+}
+.contact-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.contact-inner .section-eyebrow { margin-bottom: 0.8rem; }
+.contact-inner .section-heading { margin-bottom: 2.5rem; }
+.contact-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid rgba(58,37,21,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+.contact-detail-item {
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(58,37,21,0.08);
+}
+.contact-detail-item:nth-child(odd) {
+  border-right: 1px solid rgba(58,37,21,0.08);
+}
+.contact-detail-item:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+.contact-detail-icon {
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+}
+.contact-detail-label {
+  font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--turmeric); font-weight: 500;
+}
+.contact-detail-val {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem; color: var(--bark); font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a.contact-detail-val:hover { color: var(--turmeric); }
+.contact-detail-sub {
+  font-size: 0.78rem; color: var(--ash); font-weight: 500; line-height: 1.5;
+}
+.info-row {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 0.9rem 0; border-bottom: 1px solid rgba(58,37,21,0.08);
+}
+.info-label {
+  font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--turmeric); min-width: 90px; padding-top: 0.15rem; font-weight: 500;
+}
+.info-val {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem; color: var(--bark-mid); font-weight: 400;
+}
+.contact-info-additional {
+  margin-top: 2.5rem;
+}
+.contact-info-additional .info-row:last-child { border-bottom: none; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  padding: 2rem 5rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--sand);
+}
+.footer-logo em { font-style: italic; color: var(--turmeric); }
+.footer-dharma {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.75rem; font-style: italic; color: var(--ash);
+}
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a {
+  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ash); text-decoration: none; transition: color 0.2s; font-weight: 500;
+}
+.footer-links a:hover { color: var(--sand); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-shloka  { animation: fadeUp 0.7s ease 0.1s both; }
+.hero-h1      { animation: fadeUp 0.7s ease 0.3s both; }
+.hero-sub     { animation: fadeUp 0.7s ease 0.5s both; }
+.hero-actions { animation: fadeUp 0.7s ease 0.65s both; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  nav { padding: 1.2rem 2.5rem; }
+  .philosophy, .vessel-story, .founder {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .tradition {
+    grid-template-columns: 1fr;
+  }
+  .spaces-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .space-tile.tall { grid-row: span 1; }
+  .science-grid { grid-template-columns: 1fr 1fr; }
+  .impact-cols { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .vessel-img-inset { display: none; }
+  .tradition-right { min-height: 50vw; }
+  .contact-details { grid-template-columns: 1fr; }
+  .contact-detail-item:nth-child(odd) { border-right: none; }
+  .contact-detail-item:nth-last-child(-n+2) { border-bottom: 1px solid rgba(58,37,21,0.08); }
+  .contact-detail-item:last-child { border-bottom: none; }
+}
+
+@media (max-width: 768px) {
+  /* Nav */
+  nav { padding: 1rem 1.4rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  /* Hero */
+  .hero-content { padding: 0 1.4rem 4rem; }
+  .hero-scroll-hint { display: none; }
+  .hero-h1 { font-size: clamp(2.4rem, 9vw, 3.2rem); }
+  .hero-sub { font-size: 0.88rem; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .btn-gold, .btn-outline-light { width: 100%; text-align: center; }
+
+  /* Sections */
+  .philosophy { padding: 4.5rem 1.4rem; gap: 2.5rem; }
+  .philosophy-left { position: static; }
+  .philosophy-body { font-size: 1.05rem; }
+  .philosophy-quote { padding: 1.2rem; }
+  .panel { height: 160px; }
+
+  .spaces { padding: 4.5rem 1.4rem; }
+  .spaces::before { display: none; }
+  .spaces-mosaic {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .space-tile { height: 220px; }
+  .space-tile.tall { height: 280px; }
+
+  .vessel-story { padding: 4.5rem 1.4rem; grid-template-columns: 1fr; gap: 2.5rem; }
+  .vessel-img-main { aspect-ratio: 4/3; }
+
+  .science { padding: 4.5rem 1.4rem; }
+  .science-grid { grid-template-columns: 1fr; }
+  .s-card { padding: 1.6rem 1.4rem; }
+
+  .impact { padding: 4.5rem 1.4rem; }
+  .impact-cols { grid-template-columns: 1fr; gap: 2rem; }
+
+  .tradition { grid-template-columns: 1fr; }
+  .tradition-left { padding: 4.5rem 1.4rem; }
+  .tradition-right { min-height: 55vw; }
+  .tradition-pull { font-size: 1.25rem; }
+
+  .founder { padding: 4.5rem 1.4rem; grid-template-columns: 1fr; gap: 2.5rem; }
+  .founder-portrait-frame { display: none; }
+  .founder-h2 { font-size: 2rem; }
+
+  .cta { padding: 5.5rem 1.4rem; }
+  .cta-h2 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .cta-sub { font-size: 0.9rem; }
+  .cta-actions { flex-direction: column; align-items: center; }
+  .cta-actions .btn-gold,
+  .cta-actions .btn-outline-light {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+
+  .contact { padding: 4.5rem 1.4rem; }
+  .contact-details { grid-template-columns: 1fr; }
+  .contact-detail-item:nth-child(odd) { border-right: none; }
+  .contact-detail-item:nth-last-child(-n+2) { border-bottom: 1px solid rgba(58,37,21,0.08); }
+  .contact-detail-item:last-child { border-bottom: none; }
+  .contact-detail-val { font-size: 1rem; }
+
+  footer {
+    padding: 1.8rem 1.4rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .footer-links { flex-wrap: wrap; gap: 1rem 1.5rem; }
+
+  /* Section headings on mobile */
+  .section-heading { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+}
+
+@media (max-width: 480px) {
+  .hero-h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .vessel-pillars { grid-template-columns: 1fr; }
+  .founder-credentials { gap: 0.5rem; }
+  .cta::after { font-size: 14rem; }
+  .impact-cols { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── MOBILE NAV DRAWER ─── -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#spaces" onclick="closeMobileNav()">The Spaces</a>
+  <a href="#vessel" onclick="closeMobileNav()">The Vessel</a>
+  <a href="#tradition" onclick="closeMobileNav()">Our Roots</a>
+  <a href="#contact" class="mobile-enquire" onclick="closeMobileNav()">Enquire</a>
+</div>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Ishwariya <em>Patra</em></a>
+  <ul class="nav-links">
+    <li><a href="#spaces">The Spaces</a></li>
+    <li><a href="#vessel">The Vessel</a></li>
+    <li><a href="#tradition">Our Roots</a></li>
+    <li><a href="#contact" class="nav-enquire">Enquire</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <p class="hero-shloka">Anna Brahma. Food is Brahman.</p>
+    <h1 class="hero-h1">
+      Not a bowl.<br>
+      A <em>vessel for<br>sacred living.</em>
+    </h1>
+    <p class="hero-sub">
+      Ishwariya Patra — divine vessel — presents handcrafted coconut bowls that carry the spirit of Ayurveda, the discipline of yoga, and the intelligence of conscious nourishment. From India, for the world.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">Partner With Us</a>
+      <a href="#spaces" class="btn-ghost">Discover the Experience</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ─── MANTRA TICKER ─── -->
+<div class="mantra-bar">
+  <div class="mantra-ticker">
+    <div class="mantra-item"><span class="mantra-dot"></span> Zero Plastic</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Fully Biodegradable</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Handcrafted in India</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Chemical-Free Finish</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Rooted in Ayurveda</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Artisan Crafted in India</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Bulk Supply Available</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Fully Biodegradable</div>
+    <!-- duplicate for seamless loop -->
+    <div class="mantra-item"><span class="mantra-dot"></span> Zero Plastic</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Fully Biodegradable</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Handcrafted in India</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Chemical-Free Finish</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Rooted in Ayurveda</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Artisan Crafted in India</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Bulk Supply Available</div>
+    <div class="mantra-item"><span class="mantra-dot"></span> Fully Biodegradable</div>
+  </div>
+</div>
+
+<!-- ─── PHILOSOPHY ─── -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-left">
+    <p class="section-eyebrow">The Philosophy</p>
+    <h2 class="section-heading">Where the vessel<br>becomes <em>part of<br>the practice</em></h2>
+    <p class="philosophy-body">
+      In the yogic tradition, how we eat is inseparable from what we eat. The bowl we hold changes the quality of attention we bring to nourishment — and that quality of attention is where healing begins.
+    </p>
+    <div class="philosophy-quote">
+      <p>The coconut is the only fruit offered whole to the divine — its water, its flesh, and its shell. In Ishwariya Patra, you hold all three.</p>
+      <cite>Rooted in Vedic wisdom</cite>
+    </div>
+  </div>
+  <div class="philosophy-panels">
+    <div class="panel">
+      <img src="https://images.unsplash.com/photo-1601628403125-e02115bcb0fe?w=900&q=90&auto=format&fit=crop" alt="Coconut bowl with tropical fruits">
+      <div class="panel-veil">
+        <p class="panel-text">Food as <em>offering</em></p>
+      </div>
+    </div>
+    <div class="panel">
+      <img src="https://images.unsplash.com/photo-1600850056243-2826d4db4bd8?w=900&q=90&auto=format&fit=crop" alt="Coconut bowl smoothie bowl">
+      <div class="panel-veil">
+        <p class="panel-text">Taste the <em>earth itself</em></p>
+      </div>
+    </div>
+    <div class="panel">
+      <img src="https://images.unsplash.com/photo-1534533783939-127a70e7babe?w=900&q=90&auto=format&fit=crop" alt="Coconut bowl clean nourishment">
+      <div class="panel-veil">
+        <p class="panel-text">Nothing between you<br>and <em>the source</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DIVIDER ─── -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-symbol">॥</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ─── SPACES ─── -->
+<section class="spaces" id="spaces">
+  <div class="spaces-header">
+    <p class="section-eyebrow">The Spaces We Inhabit</p>
+    <h2 class="section-heading">Where <em>Ishwariya Patra</em> belongs</h2>
+    <p class="spaces-subtext">Every space that values conscious living deserves serveware that speaks its language. These are the homes of our vessel.</p>
+  </div>
+  <div class="spaces-mosaic">
+
+    <div class="space-tile tall">
+      <img src="https://images.unsplash.com/photo-1608405059861-b21a68ae76a2?w=1000&q=90&auto=format&fit=crop" alt="Group outdoor yoga class sun salutation">
+      <div class="tile-overlay">
+        <span class="tile-label">Satvik Nourishment</span>
+        <h3 class="tile-name large">Yoga Schools<br>& Ashrams</h3>
+        <p class="tile-desc">The morning prasāda in a coconut vessel is no longer just a meal — it is a continuation of the practice. Students carry the philosophy home in their hands.</p>
+      </div>
+    </div>
+
+    <div class="space-tile">
+      <img src="https://images.unsplash.com/photo-1600850056243-2826d4db4bd8?w=700&q=90&auto=format&fit=crop" alt="Coconut shell bowl smoothie bowl">
+      <div class="tile-overlay">
+        <span class="tile-label">Premium Serveware</span>
+        <h3 class="tile-name">Wellness Cafés</h3>
+        <p class="tile-desc">A smoothie bowl in Ishwariya Patra is not plated — it is presented. The difference is felt before the first spoon.</p>
+      </div>
+    </div>
+
+    <div class="space-tile">
+      <img src="https://images.unsplash.com/photo-1626865003664-58cd2d4ec8bb?w=700&q=90&auto=format&fit=crop" alt="Haidakhan Babaji Ashram aerial view Uttarakhand">
+      <div class="tile-overlay">
+        <span class="tile-label">Immersive Experience</span>
+        <h3 class="tile-name">Retreat Centres</h3>
+        <p class="tile-desc">Every detail of a retreat speaks. The vessel guests eat from on day one sets the entire tone of transformation.</p>
+      </div>
+    </div>
+
+    <div class="space-tile">
+      <img src="https://images.unsplash.com/photo-1601628403125-e02115bcb0fe?w=700&q=90&auto=format&fit=crop" alt="Coconut bowl with satvik food">
+      <div class="tile-overlay">
+        <span class="tile-label">Authentic Dining</span>
+        <h3 class="tile-name">Ayurvedic<br>Restaurants</h3>
+        <p class="tile-desc">Kitchari, kanji, herbed preparations — free of metallic interference, served in the material they were born from.</p>
+      </div>
+    </div>
+
+    <div class="space-tile">
+      <img src="https://images.unsplash.com/photo-1515332624078-a1273bf79707?w=700&q=90&auto=format&fit=crop" alt="Sacred spiritual keepsake India">
+      <div class="tile-overlay">
+        <span class="tile-label">Living Memory</span>
+        <h3 class="tile-name">Sacred Keepsake</h3>
+        <p class="tile-desc">For pilgrims and seekers — a bowl to take home is a philosophy carried into daily life long after the retreat ends.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── VESSEL STORY ─── -->
+<section class="vessel-story" id="vessel">
+  <div class="vessel-image-stack">
+    <img src="https://images.unsplash.com/photo-1601628403125-e02115bcb0fe?w=800&q=90&auto=format&fit=crop" alt="Ishwariya Patra coconut bowl" class="vessel-img-main">
+    <img src="https://images.unsplash.com/photo-1600850056120-764a4b70ae12?w=500&q=90&auto=format&fit=crop" alt="Bowl detail" class="vessel-img-inset">
+  </div>
+  <div class="vessel-right">
+    <p class="section-eyebrow">The Vessel</p>
+    <h2 class="section-heading">A circle<br>fully <em>restored</em></h2>
+    <p class="vessel-body">
+      Our bowls are polished only with virgin coconut oil — no lacquers, no synthetic coatings, nothing that does not belong. What touches your food is the same material your food came from. That is the circle we restore. Each bowl carries the natural warmth of the shell: unique in grain, in depth, in character.
+    </p>
+    <p class="vessel-body" style="margin-top: 1rem;">
+      We source shells that would otherwise be burned as agricultural waste across coastal India, and place them in the hands of artisans who transform them into a vessel worthy of Ayurvedic nourishment.
+    </p>
+    <div class="vessel-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🌿</div>
+        <p class="pillar-name">Chemical-Free</p>
+        <p class="pillar-desc">Finished only with virgin coconut oil. Zero harmful coatings.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">♻️</div>
+        <p class="pillar-name">Upcycled</p>
+        <p class="pillar-desc">Each shell rescued from burning. No virgin material extracted.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤲</div>
+        <p class="pillar-name">Artisan Made</p>
+        <p class="pillar-desc">Handcrafted by coastal Indian artisans. Each bowl is singular.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🕉</div>
+        <p class="pillar-name">Sacred Intention</p>
+        <p class="pillar-desc">Rooted in Vedic understanding of food as divine offering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCIENCE ─── -->
+<section class="science" id="science">
+  <div class="science-title-wrap">
+    <p class="section-eyebrow" style="justify-content:center;">The Science</p>
+    <h2 class="section-heading">What centuries knew.<br><em>Research confirms.</em></h2>
+    <p class="science-subtitle">Ayurveda identified the coconut as a complete medicine long before nutritional science arrived. Here is what we now understand.</p>
+  </div>
+  <div class="science-grid">
+    <div class="s-card">
+      <div class="s-card-num">01</div>
+      <div class="s-card-icon">🌿</div>
+      <h3 class="s-card-title">Manganese, Copper & Selenium</h3>
+      <p class="s-card-text">Among the richest plant sources of manganese — essential for bone density and enzyme function. Copper supports collagen and iron absorption. Selenium protects cells from oxidative damage at the molecular level.</p>
+      <p class="s-card-source">Healthline Nutrition Review, 2025</p>
+      <div class="s-card-accent accent-leaf"></div>
+    </div>
+    <div class="s-card">
+      <div class="s-card-num">02</div>
+      <div class="s-card-icon">⚡</div>
+      <h3 class="s-card-title">MCTs — Immediate Clean Fuel</h3>
+      <p class="s-card-text">Medium-chain triglycerides bypass normal fat digestion and absorb directly from the small intestine — converting to energy before asana, not after. The ideal pre-practice fuel for active communities.</p>
+      <p class="s-card-source">WebMD Health Review, 2026 · NCBI Research</p>
+      <div class="s-card-accent accent-gold"></div>
+    </div>
+    <div class="s-card">
+      <div class="s-card-num">03</div>
+      <div class="s-card-icon">🛡</div>
+      <h3 class="s-card-title">Lauric Acid & Natural Protection</h3>
+      <p class="s-card-text">Lauric acid demonstrates antimicrobial, antifungal, and antiviral properties in peer-reviewed research. The shell itself, polished with coconut oil, inherits this natural resistance — no synthetic seal needed.</p>
+      <p class="s-card-source">Journal of Medicinal Food, 2004 · Healthline, 2025</p>
+      <div class="s-card-accent accent-sand"></div>
+    </div>
+    <div class="s-card">
+      <div class="s-card-num">04</div>
+      <div class="s-card-icon">🧬</div>
+      <h3 class="s-card-title">Phenolic Antioxidants</h3>
+      <p class="s-card-text">Gallic acid, caffeic acid, and coumarins in coconut flesh combat free radical damage, reduce systemic inflammation, and support skin health — properties documented across multiple peer-reviewed studies.</p>
+      <p class="s-card-source">NCBI PMC, 2025 · Cleveland Clinic</p>
+      <div class="s-card-accent accent-leaf"></div>
+    </div>
+    <div class="s-card">
+      <div class="s-card-num">05</div>
+      <div class="s-card-icon">💧</div>
+      <h3 class="s-card-title">Electrolyte Intelligence</h3>
+      <p class="s-card-text">Coconut water — the natural pairing for these bowls — provides potassium, calcium, and magnesium that regulate blood pressure, restore nerve function, and replenish what yoga practice draws from the body.</p>
+      <p class="s-card-source">NCBI PMC Coconut Water Review, 2025</p>
+      <div class="s-card-accent accent-gold"></div>
+    </div>
+    <div class="s-card">
+      <div class="s-card-num">06</div>
+      <div class="s-card-icon">🧠</div>
+      <h3 class="s-card-title">B Vitamins for Vital Energy</h3>
+      <p class="s-card-text">B1, B2, and B6 convert food into cellular fuel and support neurological health. Combined with vitamin C, the coconut-aligned satvik diet genuinely sustains the energy a conscious life demands.</p>
+      <p class="s-card-source">Dirt to Dinner · ResearchGate, 2018</p>
+      <div class="s-card-accent accent-sand"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── IMPACT ─── -->
+<section class="impact" id="impact">
+  <div class="impact-header">
+    <p class="section-eyebrow" style="justify-content:center;">Why It Matters</p>
+    <h2 class="section-heading" style="text-align:center;">A choice that <em>ripples outward</em></h2>
+  </div>
+  <div class="impact-cols">
+    <div class="impact-item">
+      <div class="impact-number">↑0</div>
+      <p class="impact-label">Plastic Introduced</p>
+      <div class="impact-rule"></div>
+      <p class="impact-desc">Every Ishwariya Patra bowl removes a coconut shell from open burning and places it in a cycle of continued use. The material begins as waste. It ends as sacred vessel. Then, at the end of its life, it returns to the earth — fully and cleanly.</p>
+    </div>
+    <div class="impact-item">
+      <div class="impact-number">∞</div>
+      <p class="impact-label">Livelihoods Sustained</p>
+      <div class="impact-rule"></div>
+      <p class="impact-desc">Our bowls are handcrafted by artisans in coconut-growing communities along coastal India. Every order sustains rural livelihoods, keeps traditional craft alive, and ensures farmers earn from what they once burned. Fair trade is not a label here — it is the structure.</p>
+    </div>
+    <div class="impact-item">
+      <div class="impact-number">॥</div>
+      <p class="impact-label">Sacred Continuity</p>
+      <div class="impact-rule"></div>
+      <p class="impact-desc">In Indian tradition, the coconut shell is the vessel of the seeking yogi — Lord Shiva carries it as a symbol of receiving anna from Maa Annapurna. Ishwariya Patra honours this lineage: that to eat from the right vessel is itself a spiritual act, not metaphor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRADITION ─── -->
+<section class="tradition" id="tradition">
+  <div class="tradition-left">
+    <p class="section-eyebrow">Our Roots</p>
+    <h2 class="section-heading">The Ganga,<br>the coconut,<br>and <em>conscious<br>living</em></h2>
+    <p class="tradition-pull">
+      The vessel you eat from changes not just what you taste — but how you feel, how you think, and who you become.
+    </p>
+    <p class="tradition-body">
+      Along the ghats of India — where pilgrims have nourished body and spirit for millennia — the coconut has always been more than food. It is offering, medicine, and vessel. Ishwariya Patra was born from this understanding, carried forward into the wellness communities that are today doing the same work in different forms.
+    </p>
+    <p class="tradition-body" style="margin-top: 1rem;">
+      Our bowls are not a product born from a trend. They are a restoration — returning something ancient to those who are ready to receive it.
+    </p>
+  </div>
+  <div class="tradition-right">
+    <img src="https://images.unsplash.com/photo-1624807136278-e2973be118ff?w=900&q=90&auto=format&fit=crop" alt="Holy Ganga river flowing through Rishikesh">
+    <p class="tradition-caption">Rooted in India · Carried by practice</p>
+  </div>
+</section>
+
+<!-- ─── FOUNDER ─── -->
+<section class="founder" id="about">
+  <div class="founder-portrait">
+    <img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4a7?w=600&q=90&auto=format&fit=crop" alt="Anandu KA, Founder" class="founder-portrait-img">
+    <div class="founder-portrait-frame"></div>
+    <div class="founder-portrait-tag">
+      <h3>Anandu KA</h3>
+      <p>Founder, Ishwariya Patra</p>
+    </div>
+  </div>
+  <div class="founder-content">
+    <p class="section-eyebrow">The Founder</p>
+    <h2 class="founder-h2">Founded not from<br>a plan, but from<br>a belief.</h2>
+    <p class="founder-bio">
+      Ishwariya Patra was not created from market research. It was created from a conviction — that the objects we hold while we eat carry meaning, and that meaning shapes our health, our gratitude, and our relationship with the living world.
+    </p>
+    <p class="founder-bio">
+      Rooted in the yogic and Ayurvedic traditions of India, Anandu created Ishwariya Patra to meet the communities — yoga schools, wellness centres, mindful cafes — who are already walking the path of conscious nourishment, and to give them a vessel worthy of that walk.
+    </p>
+    <div class="founder-credentials">
+      <span class="cred">Conscious Living</span>
+      <span class="cred">Satvik Philosophy</span>
+      <span class="cred">Sustainable Craft</span>
+      <span class="cred">Ayurveda</span>
+      <span class="cred">Artisan Partnerships</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta">
+  <div class="cta-inner">
+    <p class="cta-eyebrow">Begin the Partnership</p>
+    <h2 class="cta-h2">Ready to serve<br><em>conscious nourishment</em>?</h2>
+    <p class="cta-sub">Whether you guide a yoga school, a wellness retreat, or a premium café — Ishwariya Patra offers bulk supply, custom quantities, and long-term partnerships rooted in shared values.</p>
+    <div class="cta-actions">
+      <a href="tel:+916282705274" class="btn-gold">Let's Have a Conversation</a>
+      <a href="#contact" class="btn-outline-light">View Contact Details</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-heading">Partner with<br><em>Ishwariya Patra</em></h2>
+
+    <div class="contact-details">
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">📞</div>
+        <span class="contact-detail-label">Phone / WhatsApp</span>
+        <a href="tel:+916282705274" class="contact-detail-val">+91 62827 05274</a>
+        <span class="contact-detail-sub">Available for enquiries, bulk orders & partnerships</span>
+      </div>
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">✉️</div>
+        <span class="contact-detail-label">Email</span>
+        <a href="mailto:ishwariyapatra@gmail.com" class="contact-detail-val">ishwariyapatra@gmail.com</a>
+        <span class="contact-detail-sub">Write to us anytime — we respond within 24 hours</span>
+      </div>
+    </div>
+
+    <div class="contact-info-additional">
+      <div class="info-row">
+        <span class="info-label">Founded</span>
+        <span class="info-val">Anandu KA · Ishwariya Patra</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Based in</span>
+        <span class="info-val">India — serving conscious spaces across the country and beyond</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Supply</span>
+        <span class="info-val">Bulk orders · Custom quantities · Recurring partnerships</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Ethos</span>
+        <span class="info-val">We are not selling a bowl. We are offering a philosophy.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div>
+    <p class="footer-logo">Ishwariya <em>Patra</em></p>
+    <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:#5A4030; margin-top:0.3rem; font-weight:500;">Sacred Vessels for Conscious Living</p>
+  </div>
+  <p class="footer-dharma">Food is Medicine. The Vessel Matters.</p>
+  <div class="footer-links">
+    <a href="#spaces">The Spaces</a>
+    <a href="#vessel">The Vessel</a>
+    <a href="#science">The Science</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// Nav scroll behaviour
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileNav.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+function closeMobileNav() {
+  mobileNav.classList.remove('open');
+  hamburger.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Subtle scroll reveal
+const reveals = document.querySelectorAll('.s-card, .space-tile, .pillar, .impact-item, .panel');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.style.transition = `opacity 0.6s ease ${(e.target.dataset.i || 0) * 80}ms, transform 0.6s ease ${(e.target.dataset.i || 0) * 80}ms`;
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach((el, i) => {
+  el.dataset.i = i % 6;
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
